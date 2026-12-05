@@ -139,7 +139,7 @@ layers:
   - KP MINUS
   - $$mdi:arrow-up-bold$$
   - '0'
-  - PERIOD
+  - {t: ',', s: .}
   - ':'
   - $$mdi:arrow-left-bold$$
   - $$mdi:arrow-down-bold$$
