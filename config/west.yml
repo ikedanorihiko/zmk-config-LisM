@@ -11,6 +11,11 @@ manifest:
 
     - name: prospector
       url-base: https://github.com/t-ogura
+
+
+    - name: kot149
+      url-base: https://github.com
+      
       
   projects:
     - name: zmk
@@ -35,6 +40,11 @@ manifest:
       remote: prospector
       revision: v2.2.2
       path: modules/prospector-zmk-module
+
+
+    - name: zmk-mouse-gesture
+      remote: kot149
+      revision: main
 
       
   self:
