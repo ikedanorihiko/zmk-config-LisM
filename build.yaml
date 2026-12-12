@@ -6,6 +6,9 @@ include:
     shield: lism_left rgbled_adapter
     snippet: non-trackball-peripheral
     artifact-name: lism_left_peripheral_non_trackball
+
+    cmake-args: -DCONFIG_ZMK_USB=n
+    
 #  - board: xiao_ble//zmk
 #    shield: lism_left rgbled_adapter
 #    snippet: 4waystick-peripheral
