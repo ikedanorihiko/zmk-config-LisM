@@ -31,6 +31,7 @@ include:
   - board: xiao_ble//zmk
     shield: lism_right rgbled_adapter
     snippet: trackball-central
+    snippet: studio-rpc-usb-uart
     artifact-name: lism_right_central_trackball
     
 #    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
