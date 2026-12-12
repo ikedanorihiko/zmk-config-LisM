@@ -28,7 +28,9 @@ include:
     shield: lism_right rgbled_adapter
     snippet: trackball-central
     artifact-name: lism_right_central_trackball
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
+    
+#    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_USB=n
   
 # - board: xiao_ble//zmk
 #   shield: lism_right rgbled_adapter
