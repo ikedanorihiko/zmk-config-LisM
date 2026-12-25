@@ -176,8 +176,6 @@
             #input-processor-cells = <2>;
             require-prior-idle-ms = <150>;
 
-            threshold = <15>;            // 追加
-            reset-timeout-ms = <200>;    // 追加
     
             // マウスレイヤー中にクリック等で押してもレイヤーを解除しないキー位置
             excluded-positions = <11 12 13 30 31>;
