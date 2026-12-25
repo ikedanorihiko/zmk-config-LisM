@@ -20,6 +20,11 @@ manifest:
     - name: mjmjm0101
       url-base: https://github.com/mjmjm0101
 
+
+    
+    - name: ultimateblanks
+      url-base: https://github.com/ultimateblanks-collab
+
       
   projects:
     - name: zmk
@@ -53,6 +58,11 @@ manifest:
 
     - name: zmk-input-processor-scroll-inertia
       remote: mjmjm0101
+      revision: main
+
+
+    - name: zmk-input-processor-temp-layer-threshold
+      remote: ultimateblanks
       revision: main
 
 
