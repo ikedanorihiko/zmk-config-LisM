@@ -172,7 +172,10 @@
   // AML(オートマウスレイヤー)用
     input_processors {
         aml_temp_layer: aml_temp_layer {
-            compatible = "zmk,input-processor-temp-layer";
+//            compatible = "zmk,input-processor-temp-layer";
+
+            compatible = "zmk,input-processor-temp-layer-threshold";
+            
             #input-processor-cells = <2>;
             require-prior-idle-ms = <150>;
 
