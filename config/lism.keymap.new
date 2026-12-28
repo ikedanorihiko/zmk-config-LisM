@@ -1,0 +1,125 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
+    - name: 4mplelab
+      url-base: https://github.com/4mplelab
+    - name: cormoran
+      url-base: https://github.com/cormoran
+    - name: ultimateblanks
+      url-base: https://github.com/ultimateblanks-collab
+  projects:
+    # AML with a movement threshold (boards/shields/lism/lism.dtsi aml_temp_layer)
+    - name: zmk-input-processor-temp-layer-threshold
+      remote: ultimateblanks
+      revision: fa0af8c895aec763c291ab0cd34e62b070ec80b7
+    # ZeroShift: persistent expansion-socket module selection (MIT)
+    # 4mplelab fork of te9no/zmk-feature-zeroshift: adds Studio unlock requirement
+    - name: zmk-feature-zeroshift
+      remote: 4mplelab
+      revision: feature/studio-require-unlock
+    - name: zmk
+      remote: 4mplelab
+      # main+4mple @ 2026-12-10: cormoran/zmk main+dya + upstream zmkfirmware/zmk main (603bc3c, Zephyr v4.1.0+zmk-fixes)
+      revision: main+4mple
+      import: app/west.yml
+    - name: zmk-driver-paw3222
+      # 4mplelab fork: the Y speed against X (custom setting simplelab__paw3222 / y_percent) for 4mple Keeb Studio
+      remote: 4mplelab
+      revision: feature/xy-resolution
+
+    - name: zmk-module-ble-management
+      remote: cormoran
+      # main @ 2026-07-05 (zmk-v0.4.0.0 tag not published yet for this module)
+      revision: main
+    # Battery History: unused (CONFIG_ZMK_BATTERY_HISTORY is off). Uncomment together with the dtsi includes.
+    # - name: zmk-module-battery-history
+    #   remote: cormoran
+    #   # main @ 2026-02-24 (no tags published for this module)
+    #   revision: 307755dd2ad4d320e14de162e8e5ef018f29d929
+    - name: zmk-module-settings-rpc
+      # 4mplelab fork: GetActivitySettings answers with the values (idle / sleep), so 4mple Keeb Studio reads them at once
+      remote: 4mplelab
+      revision: fix/get-activity-settings-values
+    # 4mplelab fork: active-layers follow the layer the keys are on (CONFIG_..._ACTIVE_LAYERS_TOP),
+    # so a scroll layer can be the default layer only
+    - name: zmk-module-runtime-input-processor
+      remote: 4mplelab
+      revision: feature/active-layers-top
+    # Straightens near-vertical trackball movements, for the 19 mm ball (4mple Keeb Studio の「縦の動きをまっすぐにする」)
+    - name: zmk-input-processor-straighten
+      remote: 4mplelab
+      revision: main
+    - name: zmk-behavior-runtime-sensor-rotate
+      # 4mplelab fork: detents per trigger (何カチッで 1 回) from 4mple Keeb Studio
+      remote: 4mplelab
+      revision: feature/clicks-per-trigger
+
+    # Firmware update from a browser over USB (MIT)
+    - name: zmk-feature-web-firmware-updater
+      remote: 4mplelab
+      revision: main
+    # BLE name, transmit power and link strength from 4mple Keeb Studio (MIT)
+    - name: zmk-feature-ble-radio
+      remote: 4mplelab
+      revision: main
+    - name: zmk-feature-device-info
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: main
+      import: true
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: main
+      import: true
+    # Runtime tap dance editable from 4mple Keeb Studio / DYA Studio
+    - name: zmk-feature-runtime-tapdance
+      remote: cormoran
+      revision: main
+      import: true
+    - name: zmk-feature-watchdog
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      # feat/settings-initialized-event: per-connection default layer over custom Studio RPC (4mple Keeb Studio 接続)
+      revision: feat/settings-initialized-event
+    # The host OS per connection (USB / BLE), for default-layer's per-OS layer (4mple Keeb Studio 接続).
+    - name: zmk-feature-os-detection
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-fast-keymap
+      remote: cormoran
+      revision: main
+    # Physical key and active-layer notifications for Chirakey
+    # (4mplelab fork with encrypted notifications, same commit as LisM Pro)
+    - name: zmk-feature-input-stream
+      remote: 4mplelab
+      revision: feature/secure-stream-v2
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: main
+    # Runtime hold-tap tapping term (4mple Keeb Studio 判定時間)
+    - name: zmk-feature-runtime-hold-tap
+      remote: 4mplelab
+      revision: main
+    # Status LED (battery, connection, layer, charging; 4mple Keeb Studio の LED)
+    - name: zmk-vfx-status-led
+      remote: 4mplelab
+      revision: main
+    # US -> JIS conversion and Ctrl/Cmd swap (4mplelab fork of kot149/zmk-layout-shift: public on/off API)
+    - name: zmk-layout-shift
+      remote: 4mplelab
+      revision: v2-public-state-api
+    # Which of them are on, for each connection (4mple Keeb Studio の「接続」)
+    - name: zmk-feature-endpoint-layout-shift
+      remote: 4mplelab
+      revision: main
+  self:
+    path: config
