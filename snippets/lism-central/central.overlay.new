@@ -1,0 +1,72 @@
+/*
+ * Central: pointer input from this half's trackball (module_trackball, started
+ * only when ZeroShift selects it) and from the peripheral's trackball over split.
+ */
+#include "../lism-input-processors.dtsi"
+
+&peripheral_listener {
+    status = "okay";
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+         &scroll_runtime_input_processor_peripheral &mouse_runtime_input_processor_peripheral &straighten_peripheral>;
+};
+
+&central_listener {
+    status = "okay";
+    device = <&module_trackball>;
+    input-processors =
+        <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+         &scroll_runtime_input_processor_central &mouse_runtime_input_processor_central &straighten_central>;
+};
+
+
+/*
+ * One USB serial port. The XIAO board makes a console port (board_cdc_acm_uart, Zephyr's
+ * cdc_acm_serial.dtsi) and studio-rpc-usb-uart adds another, both named "LisM": only the
+ * Studio one answers, and a browser cannot tell them apart. Drop the console one (it only
+ * printed the boot banner). For a log build, put zmk-usb-logging after lism-central: it
+ * brings its own port and sets the console again.
+ */
+/ {
+    chosen {
+        /delete-property/ zephyr,console;
+        /delete-property/ zephyr,shell-uart;
+        /delete-property/ zephyr,uart-mcumgr;
+        /delete-property/ zephyr,bt-mon-uart;
+        /delete-property/ zephyr,bt-c2h-uart;
+    };
+};
+
+/delete-node/ &board_cdc_acm_uart;
+
+/*
+ * main ブランチのトラックボール設定の移植（初期値。4mple Keeb Studio で保存した値があればそちらが優先）
+ */
+&module_trackball {
+    res-cpi = <1500>;
+};
+
+/* スクロール: main の scroller（レイヤー 2, 3、1/16） */
+&scroll_runtime_input_processor_central {
+    active-layers = <0x0C>;
+    scale-divisor = <16>;
+    x-invert;
+};
+
+/*
+ * オートマウスレイヤー: main と同じく aml_temp_layer（lism.dtsi）をレイヤー1、1800ms で使う。
+ * しきい値が main と同じ基準になるよう、速度調整の前に置く。
+ * スクロール中（レイヤー2, 3）は main と同じく AML を通さない。
+ */
+&central_listener {
+    input-processors =
+        <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+         &aml_temp_layer 1 1800
+         &scroll_runtime_input_processor_central &mouse_runtime_input_processor_central &straighten_central>;
+
+    scroller {
+        layers = <2 3>;
+        input-processors =
+            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+             &scroll_runtime_input_processor_central>;
+    };
+};
