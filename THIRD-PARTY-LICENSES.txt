@@ -5,7 +5,7 @@ make licenses で作るファイルです（手で書き換えない）。build.
 ファームウェアに使われたファイルから一覧にしています。
 Made by `make licenses` (do not edit): every build in build.yaml, read with Zephyr's `west spdx`.
 
-west.yml: 0006b66dee5923a12ac8abceb72f9e3588c3f52ec60079b8b56c05ffeaa40dab
+west.yml: 5c884d553b3e127171cc4e50da08963090e8da03a7ea45d3f1d77db0f9a21c39
 build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 
 - zmk  main+4mple  MIT  https://github.com/4mplelab/zmk
@@ -33,6 +33,7 @@ build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 - zmk-feature-web-firmware-updater  main  MIT  https://github.com/4mplelab/zmk-feature-web-firmware-updater
 - zmk-feature-zeroshift  feature/studio-require-unlock  MIT  https://github.com/4mplelab/zmk-feature-zeroshift
 - zmk-input-processor-straighten  main  MIT  https://github.com/4mplelab/zmk-input-processor-straighten
+- zmk-input-processor-temp-layer-threshold  fa0af8c895ae  MIT  https://github.com/ultimateblanks-collab/zmk-input-processor-temp-layer-threshold
 - zmk-layout-shift  v2-public-state-api  MIT  https://github.com/4mplelab/zmk-layout-shift
 - zmk-module-ble-management  main  MIT  https://github.com/cormoran/zmk-module-ble-management
 - zmk-module-runtime-input-processor  feature/active-layers-top  MIT  https://github.com/4mplelab/zmk-module-runtime-input-processor
@@ -2059,6 +2060,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+------------------------------------------------------------------------------
+
+zmk-input-processor-temp-layer-threshold  https://github.com/ultimateblanks-collab/zmk-input-processor-temp-layer-threshold
+
+Copyright (c) 2024 The ZMK Contributors
+
+SPDX-License-Identifier: MIT
 
 ------------------------------------------------------------------------------
 
