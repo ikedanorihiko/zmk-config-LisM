@@ -177,9 +177,9 @@
             compatible = "zmk,input-processor-temp-layer-threshold";
             
             #input-processor-cells = <2>;
-            require-prior-idle-ms = <250>;
+            require-prior-idle-ms = <300>;
             
-            threshold = <15>;  //追加
+            threshold = <20>;  //追加
             reset-timeout-ms = <200>;  //追加
     
             // マウスレイヤー中にクリック等で押してもレイヤーを解除しないキー位置
